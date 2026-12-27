@@ -4,18 +4,18 @@ Japanese Vocabulary, Grammar and Joyo Kanji (for Chinese and English speakers)
 
 **ページ：https://shinu-easy.github.io/shokyu-goi-kanji/**
 
-JLPT（日本語能力試験）のN5〜N3の目安の語3,479語と、N5〜N2の目安の文法459項目に、中国語訳・英語訳とふりがな付きの例文を付けました。常用漢字2,136字には、音訓・画数・簡体字・ピンイン・英語の意味があります。「文字・語彙」「文法」「読解」の練習問題と模擬試験（N5は215問、N4は295問、N3は370問）もあります。日本語を学ぶ中国語話者・英語話者の生徒と、その授業をする先生のための検索ページです。
+JLPT（日本語能力試験）のN5〜N3の目安の語3,479語と、N5〜N1の目安の文法618項目に、中国語訳・英語訳とふりがな付きの例文を付けました。常用漢字2,136字には、音訓・画数・簡体字・ピンイン・英語の意味があります。「文字・語彙」「文法」「読解」の練習問題と模擬試験（N5は215問、N4は295問、N3は370問）もあります。日本語を学ぶ中国語話者・英語話者の生徒と、その授業をする先生のための検索ページです。
 
-面向汉语、英语使用者的日语学习网页：收录JLPT N5至N3参考词汇3,479个和N5至N2语法459项（附中文、英文释义和注音例句），以及常用汉字2,136个（附音训读、笔画数、简体字、拼音和英文释义）。另有“文字・词汇”“语法”“阅读”（N5 215题、N4 295题、N3 370题）的练习题和模拟考试（均为新编，非真题）。
+面向汉语、英语使用者的日语学习网页：收录JLPT N5至N3参考词汇3,479个和N5至N1语法618项（附中文、英文释义和注音例句），以及常用汉字2,136个（附音训读、笔画数、简体字、拼音和英文释义）。另有“文字・词汇”“语法”“阅读”（N5 215题、N4 295题、N3 370题）的练习题和模拟考试（均为新编，非真题）。
 
-A searchable list for learners of Japanese who read Chinese or English: 3,479 words (JLPT N5–N3) and 459 grammar points (N5–N2; unofficial levels) with Chinese and English meanings and example sentences with furigana, plus the 2,136 joyo kanji with readings and meanings. It also has original practice questions and mock tests: 215 for N5, 295 for N4 and 370 for N3 (vocabulary, grammar and reading).
+A searchable list for learners of Japanese who read Chinese or English: 3,479 words (JLPT N5–N3) and 618 grammar points (N5–N1; unofficial levels) with Chinese and English meanings and example sentences with furigana, plus the 2,136 joyo kanji with readings and meanings. It also has original practice questions and mock tests: 215 for N5, 295 for N4 and 370 for N3 (vocabulary, grammar and reading).
 
 ## できること
 
 - 語彙と文法を、日本語・ひらがな・中国語・英語で検索する
 - 訳の言葉を選ぶ（中国語と英語・中国語だけ・英語だけ）
 - 漢字を、漢字・読み・簡体字・ピンイン（声調なしでも可）・英語で検索する
-- 級の目安で絞り込む（語彙はN5・N4・N3・追加、文法はN5〜N2、漢字はN5〜N1・なし）
+- 級の目安で絞り込む（語彙はN5・N4・N3・追加、文法はN5〜N1、漢字はN5〜N1・なし）
 - 日本語と中国語で意味が違う語・字だけを出し、違いの説明を読む（説明は日本語）
 - 例文のふりがなを出す・消す。訳や漢字の読みをかくして、覚えたか確かめる
 - 語の中の漢字からその字へ、漢字の語の例からその語へ移る
@@ -34,7 +34,7 @@ A searchable list for learners of Japanese who read Chinese or English: 3,479 wo
 **級は公式のものではありません。** JLPTは級ごとの語彙・漢字・文法のリストを公開していないので、学習の目安として使ってください。一覧によって級が違う語には、その旨を書いています。
 
 - 「追加」の15語は、よく使うので足した語です（「看護師」「ごめんなさい」など）。
-- 文法の級は、Wikibooks「[JLPT Guide](https://en.wikibooks.org/wiki/JLPT_Guide)」（文法項目の一覧は Jonathan Waller の作成と書かれています）を参考に決めました。全項目の照合はできていません。同じ資料がN5に置く「～すぎる」「～なくちゃいけない」は、ここではN4に置いています。N3（138項目）は、同じ資料のN3の頁をもとに、N4までにあるものと副詞を除き、足りない文型を補いました。補った文型の級は、ほかの資料と1つずつ照らしていません。N2（139項目）は、Wikibooks「[JLPT Guide](https://en.wikibooks.org/wiki/JLPT_Guide/JLPT_N2_Grammar)」、[GyanMirai](https://www.gyanmirai.com/jlpt/jlpt-n2/grammar-list)、[Jepang](https://jepang.org/en/jlpt/n2/grammar) のどれかの一覧でN2とされている文型から、N3までにあるものと副詞・接続詞を除いて選びました（文型の名前だけを照合。説明と例文は新しく書いたもの）。前の2つの両方にあるのは78項目です。
+- 文法の級は、Wikibooks「[JLPT Guide](https://en.wikibooks.org/wiki/JLPT_Guide)」（文法項目の一覧は Jonathan Waller の作成と書かれています）を参考に決めました。全項目の照合はできていません。同じ資料がN5に置く「～すぎる」「～なくちゃいけない」は、ここではN4に置いています。N3（138項目）は、同じ資料のN3の頁をもとに、N4までにあるものと副詞を除き、足りない文型を補いました。補った文型の級は、ほかの資料と1つずつ照らしていません。N2（139項目）は、Wikibooks「[JLPT Guide](https://en.wikibooks.org/wiki/JLPT_Guide/JLPT_N2_Grammar)」、[GyanMirai](https://www.gyanmirai.com/jlpt/jlpt-n2/grammar-list)、[Jepang](https://jepang.org/en/jlpt/n2/grammar) のどれかの一覧でN2とされている文型から、N3までにあるものと副詞・接続詞を除いて選びました（文型の名前だけを照合。説明と例文は新しく書いたもの）。前の2つの両方にあるのは78項目です。N1（159項目）は、[GyanMirai](https://www.gyanmirai.com/jlpt/jlpt-n1/grammar-list) か [Jepang](https://jepang.org/en/jlpt/n1/grammar) の一覧でN1とされている文型から、同じように選びました。両方にあるのは79項目です。
 - N3の語は、出典のリストから、表記だけが違う語をまとめ、単独で使いにくい字や重なる語など37語を外した2,080語です。
 - 漢字の「なし」165字は、級の出典のリストにない常用漢字です（多くは2010年の改定で加わった字）。
 - 「分・無・身・可・里・坊・孝」の7字は出典のリストにないため、語彙の級をもとに独自に級を付けました。
