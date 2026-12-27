@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>日本語の語彙・文法・常用漢字</title>
-<meta name="claude:search" content="中国語・英語を話す人のための日本語の語彙・文法・漢字一覧。JLPTのN5・N4・N3の目安の語3,479語とN5〜N1の文法618項目に中国語訳・英語訳とふりがな付きの例文、常用漢字2,136字に音訓・画数・簡体字・ピンイン・英語の意味を付け、検索・印刷できる。日语N5・N4・N3词汇、N5至N1语法和常用汉字查询。Japanese vocabulary (JLPT N5–N3), grammar (N5–N1) and joyo kanji with Chinese and English meanings.">
+<meta name="claude:search" content="中国語・英語を話す人のための日本語の語彙・文法・漢字一覧。JLPTのN5〜N2の目安の語5,173語とN5〜N1の文法618項目に中国語訳・英語訳とふりがな付きの例文、常用漢字2,136字に音訓・画数・簡体字・ピンイン・英語の意味を付け、検索・印刷できる。日语N5至N2词汇、N5至N1语法和常用汉字查询。Japanese vocabulary (JLPT N5–N2), grammar (N5–N1) and joyo kanji with Chinese and English meanings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!import
 </style>
 <header><div class="wrap">
   <h1>日本語の語彙・文法・常用漢字</h1>
-  <p class="lead">JLPT（日本語能力試験）のN5〜N3の目安の語と、N5〜N1の目安の文法に、中国語訳・英語訳と例文を付けました。N5・N4・N3の練習問題と模擬試験もあります。常用漢字には音訓・簡体字・ピンイン・英語の意味があります。<br><span class="zh" lang="zh-CN">N5至N3词汇和N5至N1语法附中文、英文释义和例句；常用汉字附音训读、简体字、拼音和英文释义。</span><br><span lang="en">Vocabulary (N5–N3) and grammar (N5–N1) with Chinese and English meanings, plus the 2,136 joyo kanji with readings and meanings.</span></p>
+  <p class="lead">JLPT（日本語能力試験）のN5〜N2の目安の語と、N5〜N1の目安の文法に、中国語訳・英語訳と例文を付けました。N5・N4・N3の練習問題と模擬試験もあります。常用漢字には音訓・簡体字・ピンイン・英語の意味があります。<br><span class="zh" lang="zh-CN">N5至N2词汇和N5至N1语法附中文、英文释义和例句；常用汉字附音训读、简体字、拼音和英文释义。</span><br><span lang="en">Vocabulary (N5–N2) and grammar (N5–N1) with Chinese and English meanings, plus the 2,136 joyo kanji with readings and meanings.</span></p>
   <div class="tabs" role="tablist" aria-label="ページの切り替え">
     <button class="tab" role="tab" id="t-words" aria-controls="list" aria-selected="true">語彙 <span class="zh" lang="zh-CN">词汇</span> <span lang="en" class="te">Words</span></button>
     <button class="tab" role="tab" id="t-kanji" aria-controls="list" aria-selected="false">漢字 <span class="zh" lang="zh-CN">汉字</span> <span lang="en" class="te">Kanji</span></button>
@@ -171,7 +171,7 @@ const isK=c=>/[\u3400-\u9fff\u{20000}-\u{3ffff}]/u.test(c);
 const D={words:[],kanji:[],grammar:[]},KI=new Map(),EX=new Map();
 const S={tab:'words',lv:{words:new Set(),kanji:new Set(),grammar:new Set()},note:false,ruby:true,hide:false,n:60,g:{z:true,en:true}};
 try{const g=JSON.parse(localStorage.getItem('goi-lang'));if(g&&(g.z||g.en))S.g={z:!!g.z,en:!!g.en}}catch(_){}
-const T={words:{lv:['N5','N4','N3','追加'],ph:'日本語・中国語・英語で検索　搜索 / Search',fn:'日中で意味が違う語<small class="zh" lang="zh-CN">中日意思不同</small>',vh:'訳をかくす<small class="zh" lang="zh-CN">隐藏释义 <i lang="en">Hide</i></small>',u:'語'},
+const T={words:{lv:['N5','N4','N3','N2','追加'],ph:'日本語・中国語・英語で検索　搜索 / Search',fn:'日中で意味が違う語<small class="zh" lang="zh-CN">中日意思不同</small>',vh:'訳をかくす<small class="zh" lang="zh-CN">隐藏释义 <i lang="en">Hide</i></small>',u:'語'},
  kanji:{lv:['N5','N4','N3','N2','N1','なし'],ph:'漢字・読み・ピンイン・英語で検索　搜索 / Search',fn:'日中で意味が違う字<small class="zh" lang="zh-CN">中日意思不同</small>',vh:'読みをかくす<small class="zh" lang="zh-CN">隐藏读音 <i lang="en">Hide</i></small>',u:'字'},
  grammar:{lv:['N5','N4','N3','N2','N1'],ph:'文型・訳・例文で検索　搜索 / Search',fn:'注意がある文型<small class="zh" lang="zh-CN">有注意点</small>',vh:'訳をかくす<small class="zh" lang="zh-CN">隐藏释义 <i lang="en">Hide</i></small>',u:'項目'}};
 const SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',canSay='speechSynthesis' in window;
@@ -179,7 +179,7 @@ const cov=(h,l)=>S.hide?`<button class="cover" data-c>${l}</button><span hidden>
 const bd=l=>`<span class="bd${/^N/.test(l)?'':' no'}">${E(l||'級なし')}</span>`;
 const gl=x=>cov((S.g.z?`<div class="tr zh" lang="zh-CN">${E(x.z)}</div>`:'')+(S.g.en?`<div class="en" lang="en">${E(x.en)}</div>`:''),'訳を見る');
 const word=x=>`<li class="it w"><div><div class="hw">${[...x.w].map(c=>KI.has(c)?`<button data-k="${E(c)}" title="この漢字を見る">${E(c)}</button>`:E(c)).join('')}</div><div class="rd">${E(x.r)}${canSay?`<button class="say" data-s="${E(x.r.split('／')[0].replace(/[～（）]/g,''))}" aria-label="${E(x.w)}の音声を聞く">${SAY}</button>`:''}</div></div>
-<div class="bdy">${gl(x)}<p class="ex">${rb(x.e)}</p>${x.n?`<p class="dk"><b>日中の違い</b>${E(x.n)}</p>`:''}${x.d?'<p class="sm">級は、一覧によって違います。</p>':''}</div>${bd(x.l)}</li>`;
+<div class="bdy">${gl(x)}<p class="ex">${rb(x.e)}</p>${x.u?`<p class="ds"><b>使い方</b>　${E(x.u)}</p>`:''}${x.n?`<p class="dk"><b>日中の違い</b>${E(x.n)}</p>`:''}${x.d?'<p class="sm">級は、一覧によって違います。</p>':''}</div>${bd(x.l)}</li>`;
 const kan=x=>{const ex=EX.get(x.k)||[];return `<li class="it k"><div class="big">${E(x.k)}</div><div><dl class="kv"><dt>音</dt><dd>${x.o?cov(E(x.o),'読みを見る'):'－'}</dd><dt>訓</dt><dd>${x.u?cov(E(x.u),'読みを見る'):'－'}</dd><dt lang="en">English</dt><dd lang="en">${E(x.en)}</dd><dt>画数</dt><dd>${E(x.s)}</dd><dt class="zh" lang="zh-CN">简体</dt><dd>${x.p?`<span class="hz zh" lang="zh-CN">${E(x.h)}</span><span class="py">${E(x.p)}</span>`:'中国語に対応する字がないか、ほとんど使いません'}</dd></dl>
 ${ex.length?`<div class="kx">${ex.slice(0,6).map(w=>`<button data-w="${E(w.w)}"><ruby>${E(w.w)}<rt>${E(w.r)}</rt></ruby></button>`).join('')}</div>`:''}${x.n?`<p class="dk"><b>日中の違い</b>${E(x.n)}</p>`:''}${x.b?'<p class="sm">この字の級は、独自に付けた目安です。</p>':''}</div>${bd(x.l)}</li>`};
 const gra=x=>`<li class="it g"><div><div class="hw">${E(x.t)}</div><p class="con">${E(x.s)}</p><p class="cat">${E(x.c)}</p></div>
