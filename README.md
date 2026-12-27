@@ -15,6 +15,7 @@ JLPT（日本語能力試験）のN5・N4の目安の語1,399語に中国語訳�
 - 例文のふりがなを出す・消す。中国語訳や漢字の読みをかくして、覚えたか確かめる
 - 語の中の漢字からその字へ、漢字の語の例からその語へ移る
 - 端末の音声で、語の読みを聞く
+- 選んだ条件の語・漢字を印刷する：一覧、または書き込み式のテスト（中国語を書く・日本語を書く・読みを書く・漢字を書く）。数（20・50・100・全部）、ばらばらの順、例文、赤字の解答を選べます
 
 ## 級について
 
@@ -29,7 +30,7 @@ JLPT（日本語能力試験）のN5・N4の目安の語1,399語に中国語訳�
 - 語・漢字と級：Jonathan Waller「[JLPT Resources](https://www.tanos.co.uk/jlpt/)」（[Creative Commons BY](https://www.tanos.co.uk/jlpt/sharing/)）。表記の一部を改め、重なる語をまとめ、漢字は常用漢字だけを取り出しました。データは [jamsinclair/open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) と [Bluskyo/JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary)（どちらもMIT License。[LICENSE-MIT-data.txt](LICENSE-MIT-data.txt)）を使いました。
 - 漢字の字種・音訓：「常用漢字表」（平成22年内閣告示第2号）
 - 画数・簡体字・ピンイン：上野振宇作成の日中漢字データ。Unicode Unihan Database（[LICENSE-Unicode.txt](LICENSE-Unicode.txt)）、《通用规范汉字表》（2013年）、OpenCC（[LICENSE-OpenCC-Apache-2.0.txt](LICENSE-OpenCC-Apache-2.0.txt)・[NOTICE-OpenCC.txt](NOTICE-OpenCC.txt)）などをもとにしています。ピンインは、ふだん使う読みにしぼりました。
-- 中国語訳・例文・日中の違いの説明：上野振宇が Claude と共同で作成した独自のもの。例文のふりがなは、自動で付けたあと全文を点検しました。
+- 中国語訳・例文・日中の違いの説明：上野振宇が Claude と共同で作成した独自のもの。例文のふりがなは、自動で付けたあと全文を点検しました。中国語訳は、中国語母語話者の確認をまだ受けていません。
 
 ## 表記
 

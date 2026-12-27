@@ -40,6 +40,23 @@ h1{font-size:clamp(27px,4.4vw,42px);line-height:1.12;margin:0 0 8px;text-wrap:ba
 button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;font-weight:700}
 .tg button small{margin-left:6px;opacity:.75;font-size:13px}
 .count{margin:14px 0 0;color:var(--mute)}.count b{color:var(--ink);font-size:20px}
+.prt summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:0 14px;cursor:pointer;font-weight:700}.prt summary::before{content:"＋";color:var(--red)}.prt[open] summary::before{content:"－"}.prt summary .zh{font-weight:400;font-size:13px;color:var(--mute)}.prt .frow{border-top:1px solid var(--line)}
+#pgo{background:var(--red);color:var(--bg);border-color:var(--red);font-weight:700;padding:0 22px}.pm{margin:0;padding:8px 14px 12px;font-size:14px}.pm a{color:var(--red)}
+#printout{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{color-scheme:light!important}
+  body>*:not(#printout){display:none!important}
+  #printout{display:block;color:#000;background:#fff;font-size:10.5pt;line-height:1.35}
+  #printout h2{font-size:14pt;margin:0 0 1mm}#printout .cond{margin:0 0 3mm;font-size:9pt}
+  #printout .nm{text-align:right;margin:0 0 3mm;font-size:11pt}#printout .nm u{display:inline-block;width:52mm;border-bottom:.6pt solid #000;text-decoration:none}#printout .nm u.s{width:20mm}
+  #printout table{width:100%;border-collapse:collapse;table-layout:fixed}#printout thead{display:table-header-group}#printout tr{break-inside:avoid}
+  #printout th,#printout td{border:.5pt solid #888;padding:1mm 1.6mm;vertical-align:middle;text-align:left;overflow-wrap:anywhere}
+  #printout th{background:#eee;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printout .no{width:10mm;text-align:right;color:#555;font-size:9pt}#printout .lv{width:13mm;font-size:9pt}#printout .jw{font-size:13pt;font-weight:700}#printout .jr{display:block;font-size:9pt}#printout .kj{font-size:20pt;font-weight:700;line-height:1.15}
+  #printout.t td{height:10.4mm;padding-top:.4mm;padding-bottom:.4mm}#printout.t .ex{line-height:1.6}#printout .cl{font-size:10pt}#printout .cl small{font-size:8.5pt}#printout .ex{font-size:9.5pt;line-height:1.9;margin:0}#printout .ex rt{font-size:6pt;color:#333}
+  #printout .ans{break-before:page}#printout .ans .a{color:#c00;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printout .foot{margin:3mm 0 0;font-size:8pt;color:#444}
+}
 @media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.tab{padding:0 10px;font-size:15px}}
 </style>
 <header><div class="wrap">
@@ -58,6 +75,18 @@ button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!import
       <button id="vh" aria-pressed="false"></button>
     </div></div>
   </div>
+  <details class="fbox prt" id="prt">
+    <summary>印刷・テスト<span class="zh" lang="zh-CN">打印／小测验</span></summary>
+    <div class="frow"><span class="lab">形式<small class="zh" lang="zh-CN">形式</small></span><div class="seg" id="pf" role="group" aria-label="印刷の形式"></div></div>
+    <div class="frow"><span class="lab">数<small class="zh" lang="zh-CN">数量</small></span><div class="seg" id="pn" role="group" aria-label="印刷する数"></div></div>
+    <div class="frow"><span class="lab">入れるもの<small class="zh" lang="zh-CN">选项</small></span><div class="tg">
+      <button id="ps">ばらばらの順<small class="zh" lang="zh-CN">打乱顺序</small></button>
+      <button id="pe">例文<small class="zh" lang="zh-CN">例句</small></button>
+      <button id="pa">解答<small class="zh" lang="zh-CN">答案</small></button>
+    </div></div>
+    <div class="frow"><span class="lab" id="pc"></span><div class="tg"><button id="pgo">印刷する<small class="zh" lang="zh-CN">打印</small></button></div></div>
+    <p class="pm" id="pm" role="status" hidden></p>
+  </details>
   <p class="count" id="count" aria-live="polite">読み込み中…</p>
 </div></header>
 <style>
@@ -94,6 +123,7 @@ footer h2{font-size:18px;margin:0 0 8px}footer ul{margin:0;padding-left:1.3em}fo
   <p class="empty" id="empty" hidden>条件に合うものがありません。検索語か級を変えてみてください。<br><span class="zh" lang="zh-CN">没有符合条件的结果，请换个词或级别。</span></p>
   <button class="more" id="more" hidden>さらに表示　<span class="zh" lang="zh-CN">显示更多</span></button>
 </div></main>
+<div id="printout"></div>
 <footer><div class="wrap">
   <h2>この一覧について</h2>
   <ul>
@@ -101,7 +131,7 @@ footer h2{font-size:18px;margin:0 0 8px}footer ul{margin:0;padding-left:1.3em}fo
     <li>語と級の出典：Jonathan Waller「JLPT Resources」<a href="https://www.tanos.co.uk/jlpt/">https://www.tanos.co.uk/jlpt/</a>（<a href="https://www.tanos.co.uk/jlpt/sharing/">Creative Commons BY</a>）。表記の一部を改め、重なる語をまとめました。データは jamsinclair/open-anki-jlpt-decks（MIT License、© 2020 Jamie Sinclair）と Bluskyo/JLPT_Vocabulary（MIT License、© 2026 Bluskyo）を使いました。</li>
     <li>漢字の字種・音訓：「常用漢字表」（平成22年内閣告示第2号）。（　）は、特別なものや、使い方のごく狭い音訓です。「-」のあとは送り仮名です。</li>
     <li>画数・簡体字・ピンイン：Unicode Unihan Database と《通用规范汉字表》（2013年）、OpenCC（Apache License 2.0）などをもとにした日中漢字データから。「／」は簡体字が2つ以上あるとき、「・」は読みが2つ以上あるときの区切りです。</li>
-    <li>中国語訳・例文・日中の違いの注：上野振宇（共同作成：Claude）。例文のふりがなは自動で付けて点検したものです。</li>
+    <li>中国語訳・例文・日中の違いの注：上野振宇（共同作成：Claude）。例文のふりがなは自動で付けて点検したものです。中国語訳は、中国語母語話者の確認をまだ受けていません。</li>
     <li>学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。ライセンスの全文と説明は <a href="https://github.com/SHINU-easy/shokyu-goi-kanji">GitHub</a> にあります。</li>
   </ul>
   <p>© 上野振宇</p>
@@ -134,12 +164,43 @@ function draw(){
   const t=S.tab;$('list').innerHTML=hit.slice(0,S.n).map(t=='words'?word:kan).join('');$('list').className=S.ruby?'':'norb';
   $('count').innerHTML=`<b>${hit.length.toLocaleString()}</b> ${T[t].u}（全${D[t].length.toLocaleString()}${T[t].u}）`;$('empty').hidden=!!hit.length;$('more').hidden=hit.length<=S.n;
 }
-function go(){S.n=60;find();draw()}
+function go(){S.n=60;find();draw();pbar()}
 function bar(){
   const t=S.tab;for(const k of['words','kanji'])$('t-'+k).setAttribute('aria-selected',k==t);
   $('q').placeholder=T[t].ph;$('lv').innerHTML=T[t].lv.map(l=>`<button data-l="${l}" aria-pressed="${S.lv[t].has(l)}">${l}</button>`).join('');
   $('fn').innerHTML=T[t].fn;$('vh').innerHTML=T[t].vh;$('fn').setAttribute('aria-pressed',S.note);$('vr').setAttribute('aria-pressed',S.ruby);$('vh').setAttribute('aria-pressed',S.hide);$('vr').hidden=t=='kanji';
 }
+const PF={words:[['l','一覧'],['z','中国語を書く'],['j','日本語を書く']],kanji:[['l','一覧'],['z','読みを書く'],['j','漢字を書く']]},PN=[20,50,100,0],PR={f:'l',n:0,s:false,e:true,a:true};
+const GH='https://shinu-easy.github.io/shokyu-goi-kanji/',canP=location.protocol=='file:'||/(^|\.)github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function pbar(){
+  const t=S.tab,test=PR.f!='l',ne=t=='kanji'||PR.f=='j',n=PR.n?Math.min(PR.n,hit.length):hit.length;
+  $('pf').innerHTML=PF[t].map(([k,l])=>`<button data-f="${k}" aria-pressed="${PR.f==k}">${l}</button>`).join('');
+  $('pn').innerHTML=PN.map(k=>`<button data-n="${k}" aria-pressed="${PR.n==k}">${k||'全部'}</button>`).join('');
+  $('ps').setAttribute('aria-pressed',PR.s);$('pe').setAttribute('aria-pressed',PR.e&&!ne);$('pe').hidden=ne;$('pa').setAttribute('aria-pressed',PR.a);$('pa').hidden=!test;
+  $('pc').textContent=`${n.toLocaleString()}${T[t].u}を印刷`;$('pgo').disabled=!n;$('pm').hidden=true;
+}
+function sheet(R,ans){
+  const t=S.tab,f=PR.f,W=t=='words',q=(k,h)=>f==k&&!ans?'':f==k?`<span class="a">${h}</span>`:h,ex=W&&PR.e&&f!='j';
+  const jw=x=>`<span class="jw">${E(x.w)}</span>${x.r!=x.w?`<span class="jr">${E(x.r)}</span>`:''}`;
+  const c=W?[['日本語',26,x=>q('j',jw(x))],['中国語　中文',ex?28:50,x=>`<span class="zh" lang="zh-CN">${q('z',E(x.z))}</span>`],...(ex?[['例文',44,x=>`<p class="ex">${rb(x.e)}</p>`]]:[])]
+   :[['漢字',14,x=>`<span class="kj">${q('j',E(x.k))}</span>`],['音',f=='j'?18:22,x=>x.o?q('z',E(x.o)):'－'],['訓',f=='j'?26:34,x=>x.u?q('z',E(x.u)):'－'],f=='j'?['語の例',26,x=>`<span class="cl">${(EX.get(x.k)||[]).slice(0,2).map(w=>`${E(ans?w.w:w.w.replaceAll(x.k,'○'))}<small>（${E(w.r)}）</small>`).join('<br>')||'－'}</span>`]:['简体',12,x=>x.p?`<span class="zh" lang="zh-CN">${E(x.h)}</span>`:'－'],['ピンイン',16,x=>`<span class="py">${x.p?E(x.p):'－'}</span>`]];
+  return `<table><colgroup><col class="no"><col class="lv">${c.map(k=>`<col style="width:${k[1]}%">`).join('')}</colgroup><thead><tr><th class="no"></th><th class="lv">級</th>${c.map(k=>`<th>${k[0]}</th>`).join('')}</tr></thead><tbody>${R.map((x,i)=>`<tr><td class="no">${i+1}</td><td class="lv">${E(x.l||'なし')}</td>${c.map(k=>`<td>${k[2](x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+let ask=0;
+function prt(){
+  const t=S.tab,test=PR.f!='l',m=$('pm');let R=hit.slice();
+  if(!canP){m.hidden=false;m.innerHTML=`この画面の中では印刷できません。<a href="${GH}" target="_blank" rel="noopener">GitHubの同じページ</a>を開いて印刷してください。`;return}
+  if(PR.s)for(let i=R.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[R[i],R[j]]=[R[j],R[i]]}
+  if(PR.n)R=R.slice(0,PR.n);
+  if(R.length>400&&ask!=R.length){ask=R.length;m.hidden=false;m.textContent=`${R.length.toLocaleString()}${T[t].u}あります。紙がたくさん必要です。このまま印刷するときは、もう一度「印刷する」を押してください。`;return}
+  ask=0;const d=new Date(),L=[...S.lv[t]],q=$('q').value.trim(),co=[L.length?'級の目安 '+T[t].lv.filter(l=>S.lv[t].has(l)).join('・'):'',S.note?(t=='words'?'日中で意味が違う語':'日中で意味が違う字'):'',q?`「${q}」で検索`:''].filter(Boolean).join('、')||'すべて';
+  const name=t=='words'?'初級語彙':'常用漢字',ft='<p class="foot">© 上野振宇　shinu-easy.github.io/shokyu-goi-kanji　語・漢字と級の出典：Jonathan Waller「JLPT Resources」（CC BY）。級は公式のものではありません。</p>';
+  const P=$('printout');P.className=test?'t':'';
+  P.innerHTML=(test?`<h2>${name}　${PF[t].find(k=>k[0]==PR.f)[1]}テスト</h2><p class="nm">組 <u class="s"></u>　氏名 <u></u>　　／${R.length}</p>`:`<h2>日本語　${name}</h2>`)+`<p class="cond">${E(co)}　${R.length.toLocaleString()}${T[t].u}（${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日）</p>`+sheet(R,false)+ft+(test&&PR.a?`<div class="ans"><h2>解答</h2>${sheet(R,true)}</div>`:'');
+  window.print();
+}
+$('prt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.f){PR.f=d.f;if(d.f!='l'&&!PR.n){PR.n=20;PR.s=true}}else if(d.n)PR.n=+d.n;else if(b.id=='ps')PR.s=!PR.s;else if(b.id=='pe')PR.e=!PR.e;else if(b.id=='pa')PR.a=!PR.a;else if(b.id=='pgo')return prt();pbar()};
 function open(t,q){S.tab=t;if(q!=null){$('q').value=q;S.lv[t].clear();S.note=false}bar();go();const h='#'+t;if(location.hash!=h)history.replaceState(null,'',h)}
 for(const k of['words','kanji'])$('t-'+k).onclick=()=>open(k,'');
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(go,120)};
