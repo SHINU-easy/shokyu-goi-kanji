@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本語 初級語彙と常用漢字</title>
+<meta name="claude:search" content="中国語を話す人のための日本語の語彙・漢字一覧。JLPTのN5・N4の目安の語1,399語に中国語訳とふりがな付きの例文、常用漢字2,136字に音訓・画数・簡体字・ピンインを付け、日本語・かな・中国語で検索し、級で絞り込める。日本語と中国語で意味が違う語や字には注が付く。日语N5・N4词汇和常用汉字查询。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 「HSK・中検 語彙一覧」と同じ作り：白い紙・墨・朱 */
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1b1a19,#ecebe8);--mute:light-dark(#5f5c58,#a9a59f);--line:light-dark(#e6e3df,#2c2a28);--red:light-dark(#b3242b,#ef6b6b);--redbg:light-dark(#fbeceb,#3a1d1e);--panel:light-dark(#f6f4f1,#1c1b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,3vw)}
+.zh{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}.py{font-family:"Noto Sans","Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);padding:clamp(24px,4vw,48px) 0 20px}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.12;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 18px;max-width:64ch}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 18px}
+.tab{min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;cursor:pointer;font-weight:700;color:var(--mute)}
+.tab[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
+#q{width:100%;min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-size:18px}
+.fbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.frow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0}
+.lab{font-size:14px;font-weight:700;line-height:1.35}.lab small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.seg,.tg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.tg button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:15px}
+.seg button:hover,.tg button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;font-weight:700}
+.tg button small{margin-left:6px;opacity:.75;font-size:13px}
+.count{margin:14px 0 0;color:var(--mute)}.count b{color:var(--ink);font-size:20px}
+@media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.tab{padding:0 10px;font-size:15px}}
+</style>
+<header><div class="wrap">
+  <h1>日本語 初級語彙と常用漢字</h1>
+  <p class="lead">JLPT（日本語能力試験）のN5・N4の目安の語に中国語訳と例文を、常用漢字に音訓・簡体字・ピンインを付けました。<br><span class="zh" lang="zh-CN">N5、N4词汇附中文释义和例句；常用汉字附音训读、简体字和拼音。</span></p>
+  <div class="tabs" role="tablist" aria-label="ページの切り替え">
+    <button class="tab" role="tab" id="t-words" aria-controls="list" aria-selected="true">語彙 <span class="zh" lang="zh-CN">词汇</span></button>
+    <button class="tab" role="tab" id="t-kanji" aria-controls="list" aria-selected="false">漢字 <span class="zh" lang="zh-CN">汉字</span></button>
+  </div>
+  <input id="q" type="search" autocomplete="off" aria-label="検索">
+  <div class="fbox">
+    <div class="frow"><span class="lab">級の目安<small class="zh" lang="zh-CN">级别（参考）</small></span><div class="seg" id="lv" role="group" aria-label="級の目安（いくつでも選べます）"></div></div>
+    <div class="frow"><span class="lab">絞り込み<small class="zh" lang="zh-CN">筛选</small></span><div class="tg"><button id="fn" aria-pressed="false"></button></div></div>
+    <div class="frow"><span class="lab">表示<small class="zh" lang="zh-CN">显示</small></span><div class="tg">
+      <button id="vr" aria-pressed="true">ふりがな<small class="zh" lang="zh-CN">注音</small></button>
+      <button id="vh" aria-pressed="false"></button>
+    </div></div>
+  </div>
+  <p class="count" id="count" aria-live="polite">読み込み中…</p>
+</div></header>
+<style>
+main{padding:0 0 40px}
+#list{list-style:none;margin:0;padding:0}
+.it{display:grid;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.w{grid-template-columns:minmax(130px,220px) minmax(0,1fr) auto}
+.k{grid-template-columns:76px minmax(0,1fr) auto}
+.hw{font-size:26px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.hw button{all:unset;cursor:pointer;border-bottom:1px dotted var(--mute)}.hw button:hover{color:var(--red)}.hw button:focus-visible{outline:3px solid var(--red)}
+.rd{color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;flex:none}
+.say:hover{border-color:var(--red);color:var(--red)}.say svg{width:20px;height:20px}
+.tr{font-size:18px;font-weight:700}
+.ex{margin:4px 0 0;line-height:2}.ex rt,.kx rt{font-size:.58em;color:var(--mute)}
+.norb rt{display:none}.norb .ex{line-height:1.7}
+.dk{margin:8px 0 0;background:var(--redbg);border-radius:8px;padding:8px 12px;font-size:15px}.dk b{color:var(--red);margin-right:6px}
+.bd{align-self:start;font-size:14px;white-space:nowrap;border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:1px 9px;font-weight:700;text-align:center}
+.bd.no{border-color:var(--mute);color:var(--mute)}
+.sm{font-size:13px;color:var(--mute);margin:4px 0 0}
+.big{font-size:52px;line-height:1.1;font-weight:700}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0}.kv dt{font-size:13px;color:var(--mute);padding-top:3px}.kv dd{margin:0}
+.kv .hz{font-size:22px;line-height:1.3;font-weight:700;margin-right:8px}
+.kx button{min-height:44px;margin:4px 6px 0 0;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}.kx button:hover{border-color:var(--red)}
+.cover{border:0;border-radius:6px;background:var(--line);color:var(--mute);min-height:44px;padding:0 16px;cursor:pointer;font-size:14px}
+.more{display:block;margin:24px auto 0;min-height:48px;padding:0 28px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:700}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+footer{background:var(--panel);border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px}
+footer h2{font-size:18px;margin:0 0 8px}footer ul{margin:0;padding-left:1.3em}footer li{margin-bottom:6px}footer a{color:var(--red);overflow-wrap:anywhere}
+@media(max-width:640px){.w{grid-template-columns:minmax(0,1fr) auto}.w .bdy{grid-column:1/-1;grid-row:2}.k{grid-template-columns:60px minmax(0,1fr) auto;gap:4px 12px}.big{font-size:44px}}
+</style>
+<main><div class="wrap">
+  <ol id="list"></ol>
+  <p class="empty" id="empty" hidden>条件に合うものがありません。検索語か級を変えてみてください。<br><span class="zh" lang="zh-CN">没有符合条件的结果，请换个词或级别。</span></p>
+  <button class="more" id="more" hidden>さらに表示　<span class="zh" lang="zh-CN">显示更多</span></button>
+</div></main>
+<footer><div class="wrap">
+  <h2>この一覧について</h2>
+  <ul>
+    <li>級は公式のものではありません。JLPTは級ごとの語彙・漢字のリストを公開していないので、学習の目安として使ってください。「追加」は、よく使うので足した語です。</li>
+    <li>語と級の出典：Jonathan Waller「JLPT Resources」<a href="https://www.tanos.co.uk/jlpt/">https://www.tanos.co.uk/jlpt/</a>（<a href="https://www.tanos.co.uk/jlpt/sharing/">Creative Commons BY</a>）。表記の一部を改め、重なる語をまとめました。データは jamsinclair/open-anki-jlpt-decks（MIT License、© 2020 Jamie Sinclair）と Bluskyo/JLPT_Vocabulary（MIT License、© 2026 Bluskyo）を使いました。</li>
+    <li>漢字の字種・音訓：「常用漢字表」（平成22年内閣告示第2号）。（　）は、特別なものや、使い方のごく狭い音訓です。「-」のあとは送り仮名です。</li>
+    <li>画数・簡体字・ピンイン：Unicode Unihan Database と《通用规范汉字表》（2013年）、OpenCC（Apache License 2.0）などをもとにした日中漢字データから。「／」は簡体字が2つ以上あるとき、「・」は読みが2つ以上あるときの区切りです。</li>
+    <li>中国語訳・例文・日中の違いの注：上野振宇（共同作成：Claude）。例文のふりがなは自動で付けて点検したものです。</li>
+    <li>学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。ライセンスの全文と説明は <a href="https://github.com/SHINU-easy/shokyu-goi-kanji">GitHub</a> にあります。</li>
+  </ul>
+  <p>© 上野振宇</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rb=s=>E(s).replace(/\{(.*?)\|(.*?)\}/g,'<ruby>$1<rt>$2</rt></ruby>'),plain=s=>s.replace(/\{(.*?)\|.*?\}/g,'$1');
+const hira=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const flat=s=>s.normalize('NFD').replace(/[\u0300-\u0304\u0306-\u0307\u0309-\u0315]/g,'').normalize('NFC').toLowerCase().replace(/ü|u\u0308/g,'v');
+const isK=c=>/[\u3400-\u9fff\u{20000}-\u{3ffff}]/u.test(c);
+const D={words:[],kanji:[]},KI=new Map(),EX=new Map();
+const S={tab:'words',lv:{words:new Set(),kanji:new Set()},note:false,ruby:true,hide:false,n:60};
+const T={words:{lv:['N5','N4','追加'],ph:'日本語・ひらがな・中国語で検索　搜索日语、假名或中文',fn:'日中で意味が違う語<small class="zh" lang="zh-CN">中日意思不同</small>',vh:'中国語をかくす<small class="zh" lang="zh-CN">隐藏中文</small>',u:'語'},
+ kanji:{lv:['N5','N4','N3','N2','N1','なし'],ph:'漢字・読み・簡体字・ピンインで検索　搜索汉字、读音、拼音',fn:'日中で意味が違う字<small class="zh" lang="zh-CN">中日意思不同</small>',vh:'読みをかくす<small class="zh" lang="zh-CN">隐藏读音</small>',u:'字'}};
+const SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',canSay='speechSynthesis' in window;
+const cov=(h,l)=>S.hide?`<button class="cover" data-c>${l}</button><span hidden>${h}</span>`:h;
+const bd=l=>`<span class="bd${/^N/.test(l)?'':' no'}">${E(l||'級なし')}</span>`;
+const word=x=>`<li class="it w"><div><div class="hw">${[...x.w].map(c=>KI.has(c)?`<button data-k="${E(c)}" title="この漢字を見る">${E(c)}</button>`:E(c)).join('')}</div><div class="rd">${E(x.r)}${canSay?`<button class="say" data-s="${E(x.r.split('／')[0].replace(/[～（）]/g,''))}" aria-label="${E(x.w)}の音声を聞く">${SAY}</button>`:''}</div></div>
+<div class="bdy"><div class="tr zh" lang="zh-CN">${cov(E(x.z),'中国語を見る')}</div><p class="ex">${rb(x.e)}</p>${x.n?`<p class="dk"><b>日中の違い</b>${E(x.n)}</p>`:''}${x.d?'<p class="sm">級は、一覧によって違います。</p>':''}</div>${bd(x.l)}</li>`;
+const kan=x=>{const ex=EX.get(x.k)||[];return `<li class="it k"><div class="big">${E(x.k)}</div><div><dl class="kv"><dt>音</dt><dd>${x.o?cov(E(x.o),'読みを見る'):'－'}</dd><dt>訓</dt><dd>${x.u?cov(E(x.u),'読みを見る'):'－'}</dd><dt>画数</dt><dd>${E(x.s)}</dd><dt class="zh" lang="zh-CN">简体</dt><dd>${x.p?`<span class="hz zh" lang="zh-CN">${E(x.h)}</span><span class="py">${E(x.p)}</span>`:'中国語に対応する字がないか、ほとんど使いません'}</dd></dl>
+${ex.length?`<div class="kx">${ex.slice(0,6).map(w=>`<button data-w="${E(w.w)}"><ruby>${E(w.w)}<rt>${E(w.r)}</rt></ruby></button>`).join('')}</div>`:''}${x.n?`<p class="dk"><b>日中の違い</b>${E(x.n)}</p>`:''}${x.b?'<p class="sm">この字の級は、独自に付けた目安です。</p>':''}</div>${bd(x.l)}</li>`};
+let hit=[];
+function find(){
+  const t=S.tab,q=$('q').value.trim(),h=hira(q).replace(/\s/g,''),f=flat(q).replace(/\s/g,''),L=S.lv[t],lat=/^[a-zü]+$/.test(f);
+  hit=D[t].filter(x=>(!L.size||L.has(x.l||'なし'))&&(!S.note||x.n)&&(!q||(lat?x._p.includes(f):x._s.includes(h)||(t=='kanji'&&[...q].some(c=>c==x.k||isK(c)&&x.h.includes(c))))));
+  if(q){const r=x=>t=='words'?(x._w.includes(h)?0:x._w.some(w=>w.startsWith(h))?1:x._j.includes(h)?2:3):(q.includes(x.k)?0:lat?(x._p.split(' ').includes(f)?0:1):x._w.includes(h)?0:1);hit=hit.map((x,i)=>[r(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2])}
+}
+function draw(){
+  const t=S.tab;$('list').innerHTML=hit.slice(0,S.n).map(t=='words'?word:kan).join('');$('list').className=S.ruby?'':'norb';
+  $('count').innerHTML=`<b>${hit.length.toLocaleString()}</b> ${T[t].u}（全${D[t].length.toLocaleString()}${T[t].u}）`;$('empty').hidden=!!hit.length;$('more').hidden=hit.length<=S.n;
+}
+function go(){S.n=60;find();draw()}
+function bar(){
+  const t=S.tab;for(const k of['words','kanji'])$('t-'+k).setAttribute('aria-selected',k==t);
+  $('q').placeholder=T[t].ph;$('lv').innerHTML=T[t].lv.map(l=>`<button data-l="${l}" aria-pressed="${S.lv[t].has(l)}">${l}</button>`).join('');
+  $('fn').innerHTML=T[t].fn;$('vh').innerHTML=T[t].vh;$('fn').setAttribute('aria-pressed',S.note);$('vr').setAttribute('aria-pressed',S.ruby);$('vh').setAttribute('aria-pressed',S.hide);$('vr').hidden=t=='kanji';
+}
+function open(t,q){S.tab=t;if(q!=null){$('q').value=q;S.lv[t].clear();S.note=false}bar();go();const h='#'+t;if(location.hash!=h)history.replaceState(null,'',h)}
+for(const k of['words','kanji'])$('t-'+k).onclick=()=>open(k,'');
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(go,120)};
+$('lv').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;const s=S.lv[S.tab];s.has(l)?s.delete(l):s.add(l);bar();go()};
+$('fn').onclick=()=>{S.note=!S.note;bar();go()};$('vr').onclick=()=>{S.ruby=!S.ruby;bar();draw()};$('vh').onclick=()=>{S.hide=!S.hide;bar();draw()};
+$('more').onclick=()=>{S.n+=60;draw()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('c' in d){b.nextElementSibling.hidden=false;b.remove()}
+  else if(d.k){open('kanji',d.k);scrollTo(0,0)}else if(d.w){open('words',d.w);scrollTo(0,0)}
+  else if(d.s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.s);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}catch(_){}}};
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(T[t]&&t!=S.tab)open(t,'')});
+Promise.all(['words','kanji'].map(n=>fetch(n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([w,k])=>{
+  const od=x=>x.l?6-x.l[1]:9;k.sort((a,b)=>od(a)-od(b));D.words=w;D.kanji=k;for(const x of k)KI.set(x.k,x);
+  for(const x of w){x._w=[...x.w.split('／'),...x.r.split('／')].map(s=>hira(s).replace(/[~～()（）]/g,''));x._j=x._w.join(' ');x._s=hira([x.w,x.r,x.z,plain(x.e)].join(' ')).replace(/ /g,'');x._p='';
+    for(const c of new Set(x.w))if(KI.has(c)){if(!EX.has(c))EX.set(c,[]);EX.get(c).push({w:x.w.split('／').find(s=>s.includes(c)),r:x.r.split('／')[0]})}}
+  for(const x of k){x._w=[x.k,...(x.o+'、'+x.u).split('、').map(s=>hira(s).replace(/[()（）-]/g,''))];x._s=x._w.join(' ');x._p=flat(x.p).replace(/[・／]/g,' ')}
+  const t=location.hash.slice(1);if(T[t])S.tab=t;bar();go()
+}).catch(()=>{$('count').textContent='データを読み込めませんでした。ページを開き直してください。'});
+bar();
+}
+</script>
+</body>
+</html>
