@@ -65,14 +65,15 @@ button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!import
 </style>
 <header><div class="wrap">
   <h1>日本語の語彙・文法・常用漢字</h1>
-  <p class="lead">JLPT（日本語能力試験）のN5・N4・N3の目安の語と、N5・N4の文法に、中国語訳・英語訳と例文を付けました。常用漢字には音訓・簡体字・ピンイン・英語の意味があります。<br><span class="zh" lang="zh-CN">N5至N3词汇和N5、N4语法附中文、英文释义和例句；常用汉字附音训读、简体字、拼音和英文释义。</span><br><span lang="en">Vocabulary (N5–N3) and grammar (N5–N4) with Chinese and English meanings, plus the 2,136 joyo kanji with readings and meanings.</span></p>
+  <p class="lead">JLPT（日本語能力試験）のN5・N4・N3の目安の語と、N5・N4の文法に、中国語訳・英語訳と例文を付けました。N5の練習問題と模擬試験もあります。常用漢字には音訓・簡体字・ピンイン・英語の意味があります。<br><span class="zh" lang="zh-CN">N5至N3词汇和N5、N4语法附中文、英文释义和例句；常用汉字附音训读、简体字、拼音和英文释义。</span><br><span lang="en">Vocabulary (N5–N3) and grammar (N5–N4) with Chinese and English meanings, plus the 2,136 joyo kanji with readings and meanings.</span></p>
   <div class="tabs" role="tablist" aria-label="ページの切り替え">
     <button class="tab" role="tab" id="t-words" aria-controls="list" aria-selected="true">語彙 <span class="zh" lang="zh-CN">词汇</span> <span lang="en" class="te">Words</span></button>
     <button class="tab" role="tab" id="t-kanji" aria-controls="list" aria-selected="false">漢字 <span class="zh" lang="zh-CN">汉字</span> <span lang="en" class="te">Kanji</span></button>
     <button class="tab" role="tab" id="t-grammar" aria-controls="list" aria-selected="false">文法 <span class="zh" lang="zh-CN">语法</span> <span lang="en" class="te">Grammar</span></button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="qz" aria-selected="false">問題 <span class="zh" lang="zh-CN">练习</span> <span lang="en" class="te">Quiz</span></button>
   </div>
   <input id="q" type="search" autocomplete="off" aria-label="検索">
-  <div class="fbox">
+  <div class="fbox" id="fb">
     <div class="frow"><span class="lab">級の目安<small class="zh" lang="zh-CN">级别（参考） <i lang="en">Level</i></small></span><div class="seg" id="lv" role="group" aria-label="級の目安（いくつでも選べます）"></div></div>
     <div class="frow"><span class="lab">絞り込み<small class="zh" lang="zh-CN">筛选 <i lang="en">Filter</i></small></span><div class="tg"><button id="fn" aria-pressed="false"></button></div></div>
     <div class="frow" id="lgr"><span class="lab">訳の言葉<small class="zh" lang="zh-CN">释义语言 <i lang="en">Language</i></small></span><div class="tg"><button data-g="z" class="zh" lang="zh-CN">中文</button><button data-g="en" lang="en">English</button></div></div>
@@ -124,7 +125,21 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding:28px 0 4
 footer h2{font-size:18px;margin:0 0 8px}footer ul{margin:0;padding-left:1.3em}footer li{margin-bottom:6px}footer a{color:var(--red);overflow-wrap:anywhere}
 @media(max-width:640px){.w{grid-template-columns:minmax(0,1fr) auto}.w .bdy{grid-column:1/-1;grid-row:2}.k{grid-template-columns:60px minmax(0,1fr) auto;gap:4px 12px}.big{font-size:44px}}
 </style>
-<main><div class="wrap">
+<style>
+#qz .tg{margin:2px 0}.qh{font-size:22px;margin:28px 0 4px}.qi{margin:0 0 6px}.qi span{display:block;color:var(--mute);font-size:14px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q fieldset{border:0;margin:0;padding:0}.q legend{padding:0;font-size:19px;line-height:2;width:100%}.q legend b{display:inline-block;min-width:2.2em;color:var(--mute);font-size:16px}
+.q rt{font-size:.55em;color:var(--mute)}.norb rt{display:none}.q u{text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--red)}
+.op{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.op.one{grid-template-columns:minmax(0,1fr)}@media(max-width:720px){.op{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.op button{min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;text-align:left;font-size:17px;line-height:1.7;overflow-wrap:anywhere}.op button:hover:not(:disabled){border-color:var(--ink)}.op button i{font-style:normal;color:var(--mute);margin-right:8px;font-size:14px}.op button:disabled{cursor:default;opacity:1}
+button[aria-pressed=true] i{color:inherit!important}.op .ok{border:2px solid var(--ok);color:var(--ok);font-weight:700}.op .ng{border:2px solid var(--red);color:var(--red)}
+:root{--ok:light-dark(#1b6e3c,#6fcf97)}.why{margin:12px 0 0;background:var(--panel);border-radius:8px;padding:10px 14px}.why p{margin:0 0 4px}.why ul{margin:6px 0 0;padding-left:1.2em;font-size:15px}.why .res{font-weight:700}.res.y{color:var(--ok)}.res.n{color:var(--red)}
+.go{min-height:48px;padding:0 24px;border:2px solid var(--red);border-radius:10px;background:var(--red);color:var(--bg);cursor:pointer;font-weight:700}.go.sub{background:var(--bg);color:var(--ink);border-color:var(--ink)}.act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.act button small{font-weight:400;margin-left:6px}
+.clk{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:12px;padding:10px 0;background:var(--bg);border-bottom:2px solid var(--ink);font-weight:700;font-variant-numeric:tabular-nums}.clk .end{color:var(--red)}
+.sc{border-collapse:collapse;margin:8px 0;max-width:560px;width:100%}.sc td,.sc th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}.sc .r{text-align:right;font-variant-numeric:tabular-nums}.bigs{font-size:34px;font-weight:700;margin:8px 0}.lk{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+@media print{#printout .qq{break-inside:avoid;margin:0 0 3.2mm}#printout .qq p{margin:0;font-size:11.5pt;line-height:1.95}#printout .qq rt{font-size:6pt}#printout .qq .o{display:grid;grid-template-columns:repeat(4,1fr);margin-left:9mm;font-size:11pt;line-height:1.8}#printout .qq .o.one{grid-template-columns:1fr 1fr}#printout .qq u{text-underline-offset:3px}#printout h3{font-size:11pt;margin:5mm 0 1mm;break-after:avoid}#printout .in{margin:0 0 2.5mm;font-size:9.5pt}#printout .pg{break-before:page}
+#printout .as{width:auto;display:inline-table;margin:0 5mm 4mm 0;vertical-align:top;table-layout:auto}#printout .as td,#printout .as th{height:8.2mm;text-align:center;padding:0 2.2mm;font-size:12pt}#printout .ky td,#printout .ky th{font-size:9pt;padding:.7mm 1.4mm;line-height:1.35}#printout .ky .a{color:#c00;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<main><div class="wrap" id="qz" hidden></div><div class="wrap" id="lists">
   <ol id="list"></ol>
   <p class="empty" id="empty" hidden>条件に合うものがありません。検索語か級を変えてみてください。<br><span class="zh" lang="zh-CN">没有符合条件的结果，请换个词或级别。</span></p>
   <button class="more" id="more" hidden>さらに表示　<span class="zh" lang="zh-CN">显示更多</span></button>
@@ -139,6 +154,7 @@ footer h2{font-size:18px;margin:0 0 8px}footer ul{margin:0;padding-left:1.3em}fo
     <li>漢字の字種・音訓：「常用漢字表」（平成22年内閣告示第2号）。（　）は、特別なものや、使い方のごく狭い音訓です。「-」のあとは送り仮名です。</li>
     <li>画数・簡体字・ピンイン：Unicode Unihan Database と《通用规范汉字表》（2013年）、OpenCC（Apache License 2.0）などをもとにした日中漢字データから。「／」は簡体字が2つ以上あるとき、「・」は読みが2つ以上あるときの区切りです。</li>
     <li>中国語訳・英語訳（漢字の英語の意味も）・例文・文法の説明・日中の違いの注：上野振宇（共同作成：Claude）。例文のふりがなは自動で付けて点検したものです。中国語訳と英語訳は、母語話者の確認をまだ受けていません。文法の説明と注は、日本語だけです。</li>
+    <li>問題：日本語能力試験N5「文字・語彙」の形式（『新しい「日本語能力試験」ガイドブック』2009年）に合わせて、上野振宇と Claude が新しく作りました。過去問ではなく、主催者（国際交流基金・日本国際教育支援協会）とは関係がありません。時間は2020年12月からのもの、問題の数は目安です。</li>
     <li>学校教育・ご自身の学習には自由にお使いください。商用で利用する場合は、上野振宇へご一報ください。ライセンスの全文と説明は <a href="https://github.com/SHINU-easy/shokyu-goi-kanji">GitHub</a> にあります。</li>
   </ul>
   <p>© 上野振宇</p>
@@ -168,23 +184,24 @@ const gra=x=>`<li class="it g"><div><div class="hw">${E(x.t)}</div><p class="con
 <div class="bdy">${gl(x)}<p class="ds">${E(x.d)}</p>${x.e.map(e=>`<p class="ex">${rb(e[0])}</p><p class="ez">${cov([S.g.z?`<span class="zh" lang="zh-CN">${E(e[1])}</span>`:'',S.g.en?`<span lang="en">${E(e[2])}</span>`:''].filter(Boolean).join('<br>'),'訳を見る')}</p>`).join('')}${x.n?`<p class="dk"><b>注意</b>${E(x.n)}</p>`:''}</div>${bd(x.l)}</li>`;
 let hit=[];
 function find(){
-  const t=S.tab,q=$('q').value.trim(),h=hira(q).replace(/\s/g,''),f=flat(q).replace(/\s/g,''),L=S.lv[t],lat=/^[a-zü]+$/.test(f),en=/^[a-z][a-z .,'-]*$/i.test(q),es=q.toLowerCase().replace(/\s+/g,' ').replace(/\./g,'\\.'),er=en&&new RegExp('(^|[^a-z])'+es),eq=en&&new RegExp('^(to |the |a |an )?'+es+'$');
+  if(S.tab=='quiz')return;const t=S.tab,q=$('q').value.trim(),h=hira(q).replace(/\s/g,''),f=flat(q).replace(/\s/g,''),L=S.lv[t],lat=/^[a-zü]+$/.test(f),en=/^[a-z][a-z .,'-]*$/i.test(q),es=q.toLowerCase().replace(/\s+/g,' ').replace(/\./g,'\\.'),er=en&&new RegExp('(^|[^a-z])'+es),eq=en&&new RegExp('^(to |the |a |an )?'+es+'$');
   hit=D[t].filter(x=>(!L.size||L.has(x.l||'なし'))&&(!S.note||x.n)&&(!q||(en&&t!='kanji'?er.test(x._e):en?er.test(x._e)||lat&&x._p.includes(f):lat?x._p.includes(f):x._s.includes(h)||(t=='kanji'&&[...q].some(c=>c==x.k||isK(c)&&x.h.includes(c))))));
   if(q){const xe=x=>x._e.split(/[;,?]/).some(w=>eq.test(w.replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim()));const r=x=>en&&t=='kanji'?(x._p.split(' ').includes(f)||xe(x)?0:er.test(x._e)?1:2):en?(x._e.split(/[;,?]/).some(w=>eq.test(w.replace(/\(.*?\)/g,'').replace(/\.\.\./g,'').replace(/\s+/g,' ').trim()))?0:1):t=='grammar'?(x._j.includes(h)?0:1):t=='words'?(x._w.includes(h)?0:x._w.some(w=>w.startsWith(h))?1:x._j.includes(h)?2:3):(q.includes(x.k)?0:lat?(x._p.split(' ').includes(f)?0:1):x._w.includes(h)?0:1);hit=hit.map((x,i)=>[r(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2])}
 }
 function draw(){
-  const t=S.tab;$('list').innerHTML=hit.slice(0,S.n).map(t=='words'?word:t=='kanji'?kan:gra).join('');$('list').className=S.ruby?'':'norb';
+  if(S.tab=='quiz')return qdraw();const t=S.tab;$('list').innerHTML=hit.slice(0,S.n).map(t=='words'?word:t=='kanji'?kan:gra).join('');$('list').className=S.ruby?'':'norb';
   $('count').innerHTML=`<b>${hit.length.toLocaleString()}</b> ${T[t].u}（全${D[t].length.toLocaleString()}${T[t].u}）`;$('empty').hidden=!!hit.length;$('more').hidden=hit.length<=S.n;
 }
 function go(){S.n=60;find();draw();pbar()}
 function bar(){
-  const t=S.tab;for(const k of['words','kanji','grammar'])$('t-'+k).setAttribute('aria-selected',k==t);
+  const t=S.tab;for(const k of['words','kanji','grammar','quiz'])$('t-'+k).setAttribute('aria-selected',k==t);const z=t=='quiz';$('qz').hidden=!z;$('lists').hidden=$('q').hidden=$('count').hidden=z;for(const n of['lv','fn'])$(n).closest('.frow').hidden=z;$('vh').hidden=z;if(z){$('lgr').hidden=$('vr').hidden=false;$('prt').hidden=true;$('vr').setAttribute('aria-pressed',S.ruby);for(const b of document.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',S.g[b.dataset.g]);return}
   $('q').placeholder=T[t].ph;$('lv').innerHTML=T[t].lv.map(l=>`<button data-l="${l}" aria-pressed="${S.lv[t].has(l)}">${l}</button>`).join('');
   $('fn').innerHTML=T[t].fn;$('vh').innerHTML=T[t].vh;$('fn').setAttribute('aria-pressed',S.note);$('vr').setAttribute('aria-pressed',S.ruby);$('vh').setAttribute('aria-pressed',S.hide);$('vr').hidden=t=='kanji';$('lgr').hidden=t=='kanji';for(const b of document.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',S.g[b.dataset.g]);
 }
 const PF={words:[['l','一覧'],['z','中国語を書く'],['g','英語を書く'],['j','日本語を書く']],kanji:[['l','一覧'],['z','読みを書く'],['g','英語を書く'],['j','漢字を書く']]},PN=[20,50,100,0],PR={f:'l',n:0,s:false,e:true,a:true};
 const GH='https://shinu-easy.github.io/shokyu-goi-kanji/',canP=location.protocol=='file:'||/(^|\.)github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 function pbar(){
+  if(S.tab=='quiz')return;
   $('prt').hidden=S.tab=='grammar';if(S.tab=='grammar')return;if(!PF[S.tab].some(k=>k[0]==PR.f))PR.f='l';
   const t=S.tab,test=PR.f!='l',ne=t=='kanji'||PR.f=='j',n=PR.n?Math.min(PR.n,hit.length):hit.length;
   $('pf').innerHTML=PF[t].map(([k,l])=>`<button data-f="${k}" aria-pressed="${PR.f==k}">${l}</button>`).join('');
@@ -217,8 +234,55 @@ function prt(){
 }
 $('prt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.f){PR.f=d.f;if(d.f!='l'&&!PR.n){PR.n=20;PR.s=true}}else if(d.n)PR.n=+d.n;else if(b.id=='ps')PR.s=!PR.s;else if(b.id=='pe')PR.e=!PR.e;else if(b.id=='pa')PR.a=!PR.a;else if(b.id=='pgo')return prt();pbar()};
-function open(t,q){S.tab=t;if(q!=null){$('q').value=q;S.lv[t].clear();S.note=false}bar();go();const h='#'+t;if(location.hash!=h)history.replaceState(null,'',h)}
-for(const k of['words','kanji','grammar'])$('t-'+k).onclick=()=>open(k,'');
+// 問題（N5 文字・語彙）
+const QF={R:['漢字の読み方','汉字读音','Kanji reading','線を引いた言葉の読み方を、一つ選んでください。','请选出画线词的正确读音。','Choose the correct reading of the underlined word.'],
+ O:['漢字・カタカナの書き方','汉字和片假名写法','Writing in kanji or katakana','線を引いた言葉の書き方を、一つ選んでください。','请选出画线词的正确写法。','Choose the correct way to write the underlined word.'],
+ C:['文に合う言葉','选词填空','Words in context','（　　）に入る言葉を、一つ選んでください。','请选出最适合填入（　　）的词。','Choose the best word for (　　).'],
+ P:['同じ意味の文','近义句','Same meaning','初めの文とだいたい同じ意味の文を、一つ選んでください。','请选出与第一句意思大致相同的句子。','Choose the sentence that means about the same as the first one.']};
+const QL=20*60,Z={m:'home',f:new Set(),set:1,L:[],i:0,an:[],t0:0,tm:0,out:false};let QD=[];
+const qs=s=>rb(s).replace(/【(.*?)】/,'<u>$1</u>'),zs=(z,e)=>`<span class="zh" lang="zh-CN">${z}</span> <span lang="en">${e}</span>`,wf=w=>D.words.find(x=>x.w==w);
+const mean=x=>[S.g.z?`<span class="zh" lang="zh-CN">${E(x.z)}</span>`:'',S.g.en?`<span lang="en">${E(x.en)}</span>`:''].filter(Boolean).join('　');
+const why=(q,a)=>`<div class="why" role="status"><p class="res ${a==q.a?'y':'n'}">${a==q.a?'○ 正解':a==null?'－ 答えていません':'× 不正解'}　答え：${q.a+1}　${rb(q.c[q.a])}</p><p>${mean(q)}</p>${q.k?`<ul>${q.k.map((k,i)=>{const w=wf(k);return `<li>${i+1}　${E(w.w)}${w.r!=w.w?`（${E(w.r)}）`:''}：${mean(w)}</li>`}).join('')}</ul>`:''}<button class="lk" data-go="${E(q.w)}">「${E(q.w)}」を語彙の一覧で見る</button></div>`;
+const item=(q,i,no,a,show)=>`<div class="q" id="q${i}"><fieldset><legend><b>${no}</b>${qs(q.s)}</legend><div class="op${q.f=='P'?' one':''}">${q.c.map((c,j)=>`<button data-q="${i}" data-a="${j}"${show?` disabled class="${j==q.a?'ok':j==a?'ng':''}"`:` aria-pressed="${a===j}"`}><i>${j+1}</i>${rb(c)}</button>`).join('')}</div></fieldset>${show?why(q,a):''}</div>`;
+const inst=f=>`<h2 class="qh">${QF[f][0]}</h2><p class="qi">${QF[f][3]}${`<span class="zh" lang="zh-CN">${QF[f][4]}</span><span lang="en">${QF[f][5]}</span>`}</p>`;
+const shf=L=>{for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L},mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const qtop=()=>$('qz').scrollIntoView();
+function qhome(){Z.m='home';clearInterval(Z.tm);qdraw()}
+function qdraw(){
+  const b=$('qz');b.className='wrap'+(S.ruby?'':' norb');if(!QD.length){b.innerHTML='<p>問題を読み込めませんでした。ページを開き直してください。</p>';return}
+  if(Z.m=='home')b.innerHTML=`<h2 class="qh">N5　文字・語彙の問題</h2><p class="qi">日本語能力試験N5の形式に合わせて、新しく作った問題です。過去問ではありません。${zs('按照N5题型新编的练习题，不是真题。','Original questions in the style of the N5 test, not past exam questions.')}</p>
+<div class="fbox"><div class="frow"><span class="lab">練習<small>${zs('练习','Practice')}</small></span><div><div class="tg" id="qf">${Object.keys(QF).map(f=>`<button data-f="${f}" aria-pressed="${Z.f.has(f)}">${QF[f][0]}<small>${zs(QF[f][1],QF[f][2])}</small></button>`).join('')}</div><p class="sm">形式を選ばないときは、全部から出ます。1問ごとに答えと訳が出ます。</p><div class="act"><button class="go" data-do="prac">10問 練習する</button><button class="go sub" data-do="all">全部（${QD.filter(q=>!Z.f.size||Z.f.has(q.f)).length}問）</button></div></div></div>
+<div class="frow"><span class="lab">模擬試験<small>${zs('模拟考试','Mock test')}</small></span><div><div class="seg" id="qs">${[1,2,3,4,5].map(n=>`<button data-set="${n}" aria-pressed="${Z.set==n}">第${n}回</button>`).join('')}</div><p class="sm">21問・20分。終わってから、答えと訳が出ます。</p><div class="act"><button class="go" data-do="mock">第${Z.set}回を始める</button><button class="go sub" data-do="print">第${Z.set}回を印刷する</button></div><p class="pm" id="qpm" role="status" hidden></p></div></div></div>
+<p class="sm">問題の数は目安です。実際の試験の得点は、問題ごとの正答数とは別の方法で計算されるので、ここでは正答数だけを出します。</p>`;
+  else if(Z.m=='prac'){const q=Z.L[Z.i],a=Z.an[Z.i],d=a!=null;b.innerHTML=`<div class="clk"><span>${Z.i+1} / ${Z.L.length}</span><span>正解 ${Z.L.filter((q,i)=>Z.an[i]==q.a).length}</span></div>${inst(q.f)}${item(q,Z.i,Z.i+1,a,d)}<div class="act">${d?`<button class="go" id="qn" data-do="next">${Z.i+1<Z.L.length?'次の問題':'結果を見る'}</button>`:''}<button class="go sub" data-do="home">やめる</button></div>`}
+  else if(Z.m=='mock'){let p='';b.innerHTML=`<div class="clk"><span>第${Z.set}回　<span id="qd"></span></span><span id="qt" role="timer"></span></div>${Z.L.map((q,i)=>(q.f!=p?(p=q.f,inst(q.f)):'')+item(q,i,q.n,Z.an[i],false)).join('')}<p class="pm" id="qw" role="status" hidden></p><div class="act"><button class="go" data-do="end">終わる・採点する</button><button class="go sub" data-do="home">やめる</button></div>`;tick()}
+  else{const ok=Z.L.map((q,i)=>Z.an[i]==q.a),n=ok.filter(Boolean).length,bad=Z.L.length-n,F=Object.keys(QF).filter(f=>Z.L.some(q=>q.f==f));let p='';
+    b.innerHTML=`<h2 class="qh">結果${Z.mock?`　第${Z.set}回`:''}</h2>${Z.out?'<p>時間になりました。</p>':''}<p class="bigs">${n} / ${Z.L.length} 問</p><table class="sc"><tbody>${F.map(f=>{const g=Z.L.map((q,i)=>q.f==f?i:-1).filter(i=>i>=0),k=g.filter(i=>ok[i]).length;return `<tr><td>${QF[f][0]}</td><td class="r">${k} / ${g.length}</td><td class="r">${Math.round(k/g.length*100)}%</td></tr>`}).join('')}</tbody></table>
+<div class="act">${bad?`<button class="go" data-do="again">間違えた${bad}問をもう一度</button>`:''}<button class="go sub" data-do="home">問題の初めに戻る</button></div>${Z.L.map((q,i)=>(q.f!=p?(p=q.f,`<h2 class="qh">${QF[q.f][0]}</h2>`):'')+item(q,i,Z.mock?q.n:i+1,Z.an[i],true)).join('')}<div class="act"><button class="go sub" data-do="home">問題の初めに戻る</button></div>`}
+}
+function tick(){const l=Math.max(0,QL-Math.floor((Date.now()-Z.t0)/1000)),e=$('qt');if(!e)return;e.textContent='残り '+mmss(l);e.className=l<=60?'end':'';$('qd').textContent=`${Z.an.filter(a=>a!=null).length} / ${Z.L.length} 問`;if(!l){Z.out=true;qend()}}
+function qend(){clearInterval(Z.tm);Z.m='res';qdraw();qtop()}
+function qstart(L,m){clearInterval(Z.tm);Z.L=L;Z.i=0;Z.an=Array(L.length).fill(null);Z.m=m;Z.mock=m=='mock';Z.out=false;Z.wn=false;if(Z.mock){Z.t0=Date.now();Z.tm=setInterval(tick,500)}qdraw();qtop()}
+function qprint(){
+  const m=$('qpm');if(!canP){m.hidden=false;m.innerHTML=`この画面の中では印刷できません。<a href="${GH}#quiz" target="_blank" rel="noopener">GitHubの同じページ</a>を開いて印刷してください。`;return}
+  const L=QD.filter(q=>q.t==Z.set),T1=`N5　文字・語彙　模擬問題　第${Z.set}回`,G=Object.keys(QF),ft='<p class="foot">© 上野振宇（共同作成：Claude）　shinu-easy.github.io/shokyu-goi-kanji　新しく作った問題で、日本語能力試験の過去問ではありません。級は目安です。</p>';
+  const nm='<p class="nm">組 <u class="s"></u>　氏名 <u></u>　　／21</p>',sec=(f,i)=>`<h3>問題${i+1}　${QF[f][3]}</h3><p class="in"><span class="zh" lang="zh-CN">${QF[f][4]}</span>　<span lang="en">${QF[f][5]}</span></p>`;
+  const P=$('printout');P.className=S.ruby?'':'norb';
+  P.innerHTML=`<h2>${T1}</h2><p class="cond">21問・20分　答えは解答用紙の番号に○を付けてください。</p>${G.map((f,i)=>sec(f,i)+L.filter(q=>q.f==f).map(q=>`<div class="qq"><p><b>${q.n}</b>　${qs(q.s)}</p><div class="o${f=='P'?' one':''}">${q.c.map((c,j)=>`<span>${j+1}　${rb(c)}</span>`).join('')}</div></div>`).join('')).join('')}${ft}
+<div class="pg"><h2>${T1}　解答用紙</h2>${nm}${G.map((f,i)=>`<table class="as"><thead><tr><th colspan="5">問題${i+1}</th></tr></thead><tbody>${L.filter(q=>q.f==f).map(q=>`<tr><th>${q.n}</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>`).join('')}</tbody></table>`).join('')}${ft}</div>
+<div class="pg"><h2>${T1}　解答</h2><table class="ky"><colgroup><col style="width:9mm"><col style="width:46mm"><col><col></colgroup><thead><tr><th></th><th>答え</th><th>中国語訳　中文</th><th>英語訳　English</th></tr></thead><tbody>${L.map(q=>`<tr><td>${q.n}</td><td><span class="a">${q.a+1}　${E(plain(q.c[q.a]))}</span></td><td><span class="zh" lang="zh-CN">${E(q.z)}</span></td><td lang="en">${E(q.en)}</td></tr>`).join('')}</tbody></table>${ft}</div>`;
+  window.print();
+}
+$('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){open('words',d.go);scrollTo(0,0)}
+  else if(d.f){Z.f.has(d.f)?Z.f.delete(d.f):Z.f.add(d.f);qdraw()}else if(d.set){Z.set=+d.set;qdraw()}
+  else if(d.a!=null){const i=+d.q,a=+d.a;if(Z.m=='prac'){Z.an[i]=a;qdraw();$('qn').focus({preventScroll:true})}else if(Z.m=='mock'){Z.an[i]=Z.an[i]===a?null:a;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',Z.an[i]===+x.dataset.a);tick()}}
+  else if(d.do=='prac'||d.do=='all'){const L=shf(QD.filter(q=>!Z.f.size||Z.f.has(q.f)));qstart(d.do=='prac'?L.slice(0,10):L,'prac')}
+  else if(d.do=='mock')qstart(QD.filter(q=>q.t==Z.set),'mock');else if(d.do=='next'){if(++Z.i<Z.L.length){qdraw();qtop()}else qend()}
+  else if(d.do=='end'){const n=Z.an.filter(a=>a==null).length;if(n&&!Z.wn){Z.wn=true;$('qw').hidden=false;$('qw').textContent=`まだ答えていない問題が${n}問あります。このまま採点するときは、もう一度押してください。`}else qend()}
+  else if(d.do=='again')qstart(Z.L.filter((q,i)=>Z.an[i]!=q.a),'prac');else if(d.do=='print')qprint();else if(d.do=='home'){qhome();qtop()}};
+function open(t,q){if(S.tab=='quiz'&&t!='quiz'&&Z.m=='mock')qhome();S.tab=t;if(q!=null&&t!='quiz'){$('q').value=q;S.lv[t].clear();S.note=false}bar();go();const h='#'+t;if(location.hash!=h)history.replaceState(null,'',h)}
+for(const k of['words','kanji','grammar','quiz'])$('t-'+k).onclick=()=>open(k,'');
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(go,120)};
 $('lv').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;const s=S.lv[S.tab];s.has(l)?s.delete(l):s.add(l);bar();go()};
 $('fn').onclick=()=>{S.note=!S.note;bar();go()};$('vr').onclick=()=>{S.ruby=!S.ruby;bar();draw()};$('vh').onclick=()=>{S.hide=!S.hide;bar();draw()};
@@ -228,14 +292,14 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.
   if('c' in d){b.nextElementSibling.hidden=false;b.remove()}
   else if(d.k){open('kanji',d.k);scrollTo(0,0)}else if(d.w){open('words',d.w);scrollTo(0,0)}
   else if(d.s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.s);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}catch(_){}}};
-addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(T[t]&&t!=S.tab)open(t,'')});
-Promise.all(['words','kanji','grammar'].map(n=>fetch(n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([w,k,g])=>{
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if((T[t]||t=='quiz')&&t!=S.tab)open(t,'')});
+Promise.all(['words','kanji','grammar','quiz'].map(n=>fetch(n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([w,k,g,z])=>{QD=z;
   D.grammar=g;for(const x of g){x._j=hira(x.t).replace(/[~～\s（）()・]/g,'');x._s=hira([x.t,x.z,x.s,x.c,x.e.map(e=>plain(e[0])+e[1]).join(' ')].join(' ')).replace(/[~～\s]/g,'');x._p='';x._e=[x.en,...x.e.map(e=>e[2])].join(' ; ').toLowerCase()}
   const od=x=>x.l?6-x.l[1]:9;k.sort((a,b)=>od(a)-od(b));D.words=w;D.kanji=k;for(const x of k)KI.set(x.k,x);
   for(const x of w){x._w=[...x.w.split('／'),...x.r.split('／')].map(s=>hira(s).replace(/[~～()（）]/g,''));x._j=x._w.join(' ');x._s=hira([x.w,x.r,x.z,plain(x.e)].join(' ')).replace(/ /g,'');x._p='';x._e=x.en.toLowerCase();
     for(const c of new Set(x.w))if(KI.has(c)){if(!EX.has(c))EX.set(c,[]);EX.get(c).push({w:x.w.split('／').find(s=>s.includes(c)),r:x.r.split('／')[0]})}}
   for(const x of k){x._w=[x.k,...(x.o+'、'+x.u).split('、').map(s=>hira(s).replace(/[()（）-]/g,''))];x._s=x._w.join(' ');x._p=flat(x.p).replace(/[・／]/g,' ');x._e=x.en.toLowerCase()}
-  const t=location.hash.slice(1);if(T[t])S.tab=t;bar();go()
+  const t=location.hash.slice(1);if(T[t]||t=='quiz')S.tab=t;bar();go()
 }).catch(()=>{$('count').textContent='データを読み込めませんでした。ページを開き直してください。'});
 bar();
 }

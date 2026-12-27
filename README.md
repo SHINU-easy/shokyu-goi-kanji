@@ -4,11 +4,11 @@ Japanese Vocabulary, Grammar and Joyo Kanji (for Chinese and English speakers)
 
 **ページ：https://shinu-easy.github.io/shokyu-goi-kanji/**
 
-JLPT（日本語能力試験）のN5・N4・N3の目安の語3,479語と、N5・N4の文法182項目に、中国語訳・英語訳とふりがな付きの例文を付けました。常用漢字2,136字には、音訓・画数・簡体字・ピンイン・英語の意味があります。日本語を学ぶ中国語話者・英語話者の生徒と、その授業をする先生のための検索ページです。
+JLPT（日本語能力試験）のN5・N4・N3の目安の語3,479語と、N5・N4の文法182項目に、中国語訳・英語訳とふりがな付きの例文を付けました。常用漢字2,136字には、音訓・画数・簡体字・ピンイン・英語の意味があります。N5の「文字・語彙」の練習問題と模擬試験（105問）もあります。日本語を学ぶ中国語話者・英語話者の生徒と、その授業をする先生のための検索ページです。
 
-面向汉语、英语使用者的日语学习网页：收录JLPT N5、N4、N3参考词汇3,479个和N5、N4语法182项（附中文、英文释义和注音例句），以及常用汉字2,136个（附音训读、笔画数、简体字、拼音和英文释义）。
+面向汉语、英语使用者的日语学习网页：收录JLPT N5、N4、N3参考词汇3,479个和N5、N4语法182项（附中文、英文释义和注音例句），以及常用汉字2,136个（附音训读、笔画数、简体字、拼音和英文释义）。另有N5“文字・词汇”练习题和模拟考试（105题，均为新编，非真题）。
 
-A searchable list for learners of Japanese who read Chinese or English: 3,479 words (JLPT N5–N3, unofficial levels) and 182 grammar points (N5–N4) with Chinese and English meanings and example sentences with furigana, plus the 2,136 joyo kanji with readings and meanings.
+A searchable list for learners of Japanese who read Chinese or English: 3,479 words (JLPT N5–N3, unofficial levels) and 182 grammar points (N5–N4) with Chinese and English meanings and example sentences with furigana, plus the 2,136 joyo kanji with readings and meanings. It also has 105 original N5 vocabulary questions (practice and mock tests).
 
 ## できること
 
@@ -21,6 +21,11 @@ A searchable list for learners of Japanese who read Chinese or English: 3,479 wo
 - 語の中の漢字からその字へ、漢字の語の例からその語へ移る
 - 端末の音声で、語の読みを聞く
 - 選んだ条件の語・漢字を印刷する：一覧、または書き込み式のテスト（中国語を書く・英語を書く・日本語を書く・読みを書く・漢字を書く）。数（20・50・100・全部）、ばらばらの順、例文、赤字の解答を選べます
+- N5の「文字・語彙」の問題を解く：漢字の読み方、漢字・カタカナの書き方、文に合う言葉、同じ意味の文の4形式。1問ずつ答えと訳が出る練習、21問・20分の模擬試験（5回分）、印刷（問題・解答用紙・解答）が使えます。間違えた問題だけをもう一度解けます
+
+## 問題について
+
+**過去問ではありません。** 日本語能力試験N5の形式（『新しい「日本語能力試験」ガイドブック』2009年）に合わせて、すべて新しく作りました。主催者（国際交流基金・日本国際教育支援協会）とは関係がありません。時間は2020年12月からのもの、問題の数は目安です。実際の試験の得点は正答数とは別の方法で計算されるので、正答数だけを出します。
 
 ## 級について
 
@@ -37,7 +42,7 @@ A searchable list for learners of Japanese who read Chinese or English: 3,479 wo
 - 語・漢字と級：Jonathan Waller「[JLPT Resources](https://www.tanos.co.uk/jlpt/)」（[Creative Commons BY](https://www.tanos.co.uk/jlpt/sharing/)）。表記の一部を改め、重なる語をまとめ、漢字は常用漢字だけを取り出しました。データは [jamsinclair/open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) と [Bluskyo/JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary)（どちらもMIT License。[LICENSE-MIT-data.txt](LICENSE-MIT-data.txt)）を使いました。
 - 漢字の字種・音訓：「常用漢字表」（平成22年内閣告示第2号）
 - 画数・簡体字・ピンイン：上野振宇作成の日中漢字データ。Unicode Unihan Database（[LICENSE-Unicode.txt](LICENSE-Unicode.txt)）、《通用规范汉字表》（2013年）、OpenCC（[LICENSE-OpenCC-Apache-2.0.txt](LICENSE-OpenCC-Apache-2.0.txt)・[NOTICE-OpenCC.txt](NOTICE-OpenCC.txt)）などをもとにしています。ピンインは、ふだん使う読みにしぼりました。
-- 中国語訳・英語訳（漢字の英語の意味も）・例文・文法の説明・日中の違いの説明：上野振宇が Claude と共同で作成した独自のもの。例文のふりがなは、自動で付けたあと全文を点検しました。中国語訳と英語訳は、母語話者の確認をまだ受けていません。
+- 中国語訳・英語訳（漢字の英語の意味も）・例文・文法の説明・問題・日中の違いの説明：上野振宇が Claude と共同で作成した独自のもの。例文のふりがなは、自動で付けたあと全文を点検しました。中国語訳と英語訳は、母語話者の確認をまだ受けていません。
 
 ## 表記
 
@@ -48,6 +53,7 @@ A searchable list for learners of Japanese who read Chinese or English: 3,479 wo
 - `index.html`：ページ本体
 - `words.json`：語彙のデータ（1行1語）。`l` 級、`w` 語、`r` 読み、`z` 中国語訳、`en` 英語訳、`e` 例文（`{漢字|ふりがな}`）、`n` 日中の違い、`d` 一覧によって級が違う語
 - `grammar.json`：文法のデータ（1行1項目）。`l` 級、`c` 分類、`t` 文型、`s` つなぎ方、`z` 中国語の意味、`en` 英語の意味、`d` 説明、`e` 例文（文・中国語訳・英語訳）、`n` 注意
+- `quiz.json`：問題のデータ（1行1問）。`t` 回、`n` 番号、`f` 形式（`R` 読み方・`O` 書き方・`C` 文に合う言葉・`P` 同じ意味の文）、`s` 問題文（【　】は線を引く言葉）、`c` 選択肢、`a` 正答（0から数える）、`w` 見出し語、`z` 中国語訳、`en` 英語訳、`k` 選択肢の見出し語
 - `kanji.json`：漢字のデータ（1行1字）。`l` 級、`k` 字、`o` 音、`u` 訓、`en` 英語の意味、`s` 画数、`h` 簡体字、`p` ピンイン、`n` 日中の違い、`b` 級を独自に付けた字
 
 ## 利用条件
