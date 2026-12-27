@@ -228,7 +228,7 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.
   else if(d.k){open('kanji',d.k);scrollTo(0,0)}else if(d.w){open('words',d.w);scrollTo(0,0)}
   else if(d.s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.s);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}catch(_){}}};
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(T[t]&&t!=S.tab)open(t,'')});
-Promise.all(['words','kanji','grammar'].map(n=>fetch(n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([w,k,g])=>{
+Promise.all(['words','kanji','grammar'].map(n=>fetch(n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([w,k,g])=>{
   D.grammar=g;for(const x of g){x._j=hira(x.t).replace(/[~～\s（）()・]/g,'');x._s=hira([x.t,x.z,x.s,x.c,x.e.map(e=>plain(e[0])+e[1]).join(' ')].join(' ')).replace(/[~～\s]/g,'');x._p='';x._e=[x.en,...x.e.map(e=>e[2])].join(' ; ').toLowerCase()}
   const od=x=>x.l?6-x.l[1]:9;k.sort((a,b)=>od(a)-od(b));D.words=w;D.kanji=k;for(const x of k)KI.set(x.k,x);
   for(const x of w){x._w=[...x.w.split('／'),...x.r.split('／')].map(s=>hira(s).replace(/[~～()（）]/g,''));x._j=x._w.join(' ');x._s=hira([x.w,x.r,x.z,plain(x.e)].join(' ')).replace(/ /g,'');x._p='';x._e=x.en.toLowerCase();
